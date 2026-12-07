@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lourtec Analytics | Informe Ejecutivo Webinar IA 2026 (Meta Ads)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                            dark: '#0B0F19',
+                            card: '#111827',
+                            border: '#1F2937'
+                        },
+                        meta: '#0668E1',
+                        instagram: '#E1306C',
+                        accent: {
+                            cyan: '#06B6D4',
+                            emerald: '#10B981',
+                            amber: '#F59E0B',
+                            purple: '#8B5CF6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+        /* Glassmorphism subtle effects */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.2s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+        .glow-indigo {
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.15);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 35px -10px rgba(16, 185, 129, 0.2);
+        }
+        /* Tab panel transitions */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease-in-out;
+        }
+        .tab-panel.active {
+            display: block;
+            opacity: 1;
+        }
+        /* Print styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                opacity: 1 !important;
+                page-break-after: always;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .glass-card {
+                border: 1px solid #ddd !important;
+                background: #fff !important;
+                color: black !important;
+                box-shadow: none !important;
+            }
+            .text-white, .text-gray-200, .text-gray-300 {
+                color: #111827 !important;
+            }
+            .text-gray-400, .text-gray-500 {
+                color: #4B5563 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Glow Gradient Background Bar (pointer-events-none so it never blocks clicks) -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-48 bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-cyan-500/10 blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- HEADER & FINANCIAL BAR -->
+    <header class="border-b border-gray-800/80 sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 ring-1 ring-white/20 shrink-0">
+                        <i class="fa-solid fa-microchip text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">LOURTEC | ACADEMIA DIGITAL</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Auditoría Final</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2 flex-wrap">
+                            Campaña Webinar IA 2026
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-pink-500/15 text-pink-300 border border-pink-500/25 font-medium">
+                                <i class="fa-brands fa-instagram mr-1"></i>100% Instagram · LatAm
+                            </span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Financial Quick Summary Card & Print Action -->
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                    <!-- Balance Summary Badge -->
+                    <div class="glass-card px-4 py-2 rounded-xl flex items-center gap-3 sm:gap-4 text-xs flex-wrap">
+                        <div class="info-trigger cursor-help" tabindex="0"
+                            data-title="Presupuesto Asignado ($39,36 USD)"
+                            data-what="Monto máximo aprobado para invertir en pauta publicitaria durante esta campaña."
+                            data-measures="El techo financiero disponible para comprar impresiones y formularios en Instagram."
+                            data-impact="Garantiza control total del gasto para que nunca se exceda lo autorizado.">
+                            <div class="text-gray-400 text-[10px] sm:text-xs flex items-center gap-1">
+                                Presupuesto <i class="fa-solid fa-circle-info text-indigo-400/80 text-[10px]"></i>
+                            </div>
+                            <div class="text-white font-bold text-sm">$39,36 <span class="text-[10px] text-gray-400 font-normal">USD</span></div>
+                        </div>
+                        <div class="w-px h-7 bg-gray-700 hidden sm:block"></div>
+                        <div class="info-trigger cursor-help" tabindex="0"
+                            data-title="Facturado Real en Meta ($39,00 USD)"
+                            data-what="Dinero real cobrado por Meta en tu tarjeta Visa ···· 3991 (3 cargos de $13,00)."
+                            data-measures="El 99,1% del presupuesto ejecutado y conciliado con tu actividad de pago (3, 5 y 7 dic)."
+                            data-impact="Transparencia total de caja: sabes exactamente cuánto salió del banco por los 21 leads.">
+                            <div class="text-gray-400 text-[10px] sm:text-xs flex items-center gap-1">
+                                Facturado Real <i class="fa-solid fa-circle-info text-indigo-400/80 text-[10px]"></i>
+                            </div>
+                            <div class="text-amber-400 font-bold text-sm">$39,00 <span class="text-[10px] text-emerald-400 font-normal">(99,1%)</span></div>
+                        </div>
+                        <div class="w-px h-7 bg-gray-700 hidden sm:block"></div>
+                        <div class="info-trigger cursor-help" tabindex="0"
+                            data-title="Saldo Restante ($0,36 USD)"
+                            data-what="Remanente del presupuesto aprobado que no llegó a consumirse."
+                            data-measures="Diferencia entre $39,36 asignados y $39,00 efectivamente facturados."
+                            data-impact="Queda a favor de Lourtec sin sobrecostos ni cargos inesperados.">
+                            <div class="text-gray-400 text-[10px] sm:text-xs flex items-center gap-1">
+                                Saldo <i class="fa-solid fa-circle-info text-indigo-400/80 text-[10px]"></i>
+                            </div>
+                            <div class="text-cyan-300 font-bold text-sm">$0,36 <span class="text-[10px] text-gray-400 font-normal">USD</span></div>
+                        </div>
+                        <div class="w-px h-7 bg-gray-700 hidden sm:block"></div>
+                        <div class="info-trigger cursor-help" tabindex="0"
+                            data-title="CPL Real Facturado ($1,86 USD)"
+                            data-what="Costo por Lead: cuánto pagaste en promedio por cada persona registrada al Webinar IA."
+                            data-measures="Divide $39,00 facturados entre 21 leads ($1,76 al corte del 6 dic con $36,89)."
+                            data-impact="Bajaste de $4,18 en la campaña anterior a $1,86: más del doble de prospectos por dólar.">
+                            <div class="text-emerald-400 font-medium text-[10px] sm:text-xs flex items-center gap-1">
+                                CPL Real <i class="fa-solid fa-circle-info text-emerald-400/80 text-[10px]"></i>
+                            </div>
+                            <div class="text-emerald-300 font-extrabold text-sm flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-trend-down text-[10px]"></i> $1,86 <span class="text-[10px] text-emerald-400/80 font-normal">USD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export / Print Button -->
+                    <button type="button" onclick="window.print()" class="no-print cursor-pointer px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-2 transition duration-200 shadow-md shadow-indigo-600/20 active:scale-95">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden sm:inline">Exportar / Imprimir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800/60 no-print">
+            <nav class="flex space-x-1 sm:space-x-3 overflow-x-auto py-2.5" id="tabs-container" role="tablist">
+                <button type="button" data-tab="tab-overview" id="btn-tab-overview" class="tab-btn cursor-pointer px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-white bg-indigo-600/30 border border-indigo-500/40 flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-chart-pie text-indigo-400"></i>
+                    Visión General & Rendimiento
+                </button>
+                <button type="button" data-tab="tab-meta" id="btn-tab-meta" class="tab-btn cursor-pointer px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-gray-400 hover:text-white hover:bg-gray-800/50 flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-brands fa-instagram text-pink-400"></i>
+                    Meta Ads (Reel, Demografía & Países)
+                </button>
+                <button type="button" data-tab="tab-leads" id="btn-tab-leads" class="tab-btn cursor-pointer px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-gray-400 hover:text-white hover:bg-gray-800/50 flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-users-viewfinder text-cyan-400"></i>
+                    Análisis de Leads (21)
+                </button>
+                <button type="button" data-tab="tab-roadmap" id="btn-tab-roadmap" class="tab-btn cursor-pointer px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-gray-400 hover:text-white hover:bg-gray-800/50 flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-compass text-emerald-400"></i>
+                    Consideraciones & Plan de Mejora
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Interactive Tooltip Hint Bar -->
+        <div class="no-print flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-200">
+            <i class="fa-solid fa-circle-info text-indigo-400 text-sm shrink-0"></i>
+            <span>Pasa el cursor (o toca en móvil) sobre cualquier ícono <strong class="text-white">(i)</strong> para ver qué significa cada métrica, qué mide y cómo impacta a Lourtec.</span>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: VISIÓN GENERAL & RENDIMIENTO        -->
+        <!-- ========================================== -->
+        <section id="tab-overview" class="tab-panel active space-y-8">
+
+            <!-- Strategic Validation Banner -->
+            <div class="glass-card rounded-2xl p-6 relative overflow-hidden border-indigo-500/30 glow-indigo">
+                <div class="absolute -right-8 -top-8 w-44 h-44 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex items-center gap-2">
+                            <span class="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs">
+                                <i class="fa-solid fa-bolt"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Validación del Pivote a Formularios Nativos (1 – 7 Dic 2026)</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">21 leads captados con 35,6% de conversión Enlace → Lead</h2>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Al ejecutar la campaña exclusivamente en <strong>Instagram</strong> con formularios nativos (Lead Ads) sin sacar al usuario de la app, eliminamos la fuga del 54% que teníamos en la campaña anterior. De 59 clics en enlace logramos <strong>21 registros confirmados</strong> a un costo real facturado de <strong>$1,86 USD por lead</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-2 w-full md:w-auto shrink-0">
+                        <div class="px-4 py-3 rounded-xl bg-gray-900/80 border border-gray-700/60">
+                            <span class="text-[11px] text-gray-400 uppercase font-medium">Ejecución de Presupuesto</span>
+                            <div class="text-xl font-extrabold text-white">$39,00 <span class="text-xs text-gray-400 font-normal">/ $39,36 (99,1%)</span></div>
+                            <div class="w-full bg-gray-700 h-1.5 rounded-full mt-2 overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full" style="width: 99.1%"></div>
+                            </div>
+                            <div class="text-[10px] text-emerald-400 mt-1.5">Saldo restante: $0,36 USD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VERIFIED BILLING ACTIVITY CARD -->
+            <div class="glass-card rounded-2xl p-5 border-emerald-500/25 space-y-3">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-receipt text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2 flex-wrap">
+                                Actividad de Pago Verificada (Meta Billing)
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Visa ···· 3991</span>
+                            </h3>
+                            <p class="text-xs text-gray-400">3 cargos pagados · Total Facturado: <strong class="text-white">$39,00 USD</strong> (99,1% de $39,36) · Saldo restante: <strong class="text-cyan-300">$0,36 USD</strong></p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div class="px-3 py-2 rounded-lg bg-gray-900/90 border border-gray-800">
+                            <div class="text-[10px] text-gray-400">3 dic 2026</div>
+                            <div class="font-bold text-white font-mono">$13,00 <span class="text-[10px] text-emerald-400 font-sans">Pagado</span></div>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-gray-900/90 border border-gray-800">
+                            <div class="text-[10px] text-gray-400">5 dic 2026</div>
+                            <div class="font-bold text-white font-mono">$13,00 <span class="text-[10px] text-emerald-400 font-sans">Pagado</span></div>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-gray-900/90 border border-gray-800">
+                            <div class="text-[10px] text-gray-400">7 dic 2026</div>
+                            <div class="font-bold text-white font-mono">$13,00 <span class="text-[10px] text-emerald-400 font-sans">Pagado</span></div>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                            <div class="text-[10px] text-emerald-300 font-semibold">TOTAL PAGADO</div>
+                            <div class="font-extrabold text-emerald-300 font-mono">$39,00 USD</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-gray-400 border-t border-gray-800/80 pt-2.5">
+                    <i class="fa-solid fa-circle-info text-indigo-400 mr-1"></i>
+                    <strong>Nota de conciliación:</strong> El monto de <strong>$36,89 USD</strong> (CPL $1,76) corresponde al corte del panel de rendimiento al 6 de diciembre, mientras que los <strong>$39,59 USD</strong> de la tabla dinámica incluyen entrega residual del 7 de diciembre.
+                </p>
+            </div>
+
+            <!-- 4 MACRO KPIS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- KPI 1: Leads Captados -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-3">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Leads Captados (21)"
+                            data-what="Personas reales que vieron tu Reel en Instagram y completaron el formulario nativo."
+                            data-measures="Total de registros confirmados para el Webinar IA del 1 al 6 de diciembre."
+                            data-impact="Son prospectos listos para seguimiento inmediato por WhatsApp y futura inscripción.">
+                            LEADS CAPTADOS <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">21</div>
+                    <p class="text-[11px] text-gray-400 mt-2">
+                        <span class="text-pink-400 font-semibold">100% formulario nativo IG</span> · <span class="text-emerald-400 font-semibold">17 Alta Intención</span>
+                    </p>
+                </div>
+
+                <!-- KPI 2: CPL Real Facturado -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-3">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="CPL Real Facturado ($1,86 USD)"
+                            data-what="Costo por Lead: inversión promedio necesaria para conseguir un registro."
+                            data-measures="$39,00 facturados divididos entre 21 leads ($1,76 al corte del 6 dic)."
+                            data-impact="Cuanto más bajo sea el CPL, más alumnos potenciales captas con el mismo presupuesto.">
+                            CPL REAL FACTURADO <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight">$1,86 <span class="text-xs text-gray-400 font-normal">USD</span></div>
+                    <p class="text-[11px] text-gray-400 mt-2">
+                        $39,00 / 21 leads · <strong class="text-white">$1,76</strong> al corte 6 dic
+                    </p>
+                </div>
+
+                <!-- KPI 3: Alcance / Impresiones -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-3">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Alcance (2.463) y Impresiones (2.983)"
+                            data-what="Alcance son personas únicas impactadas; Impresiones son las veces totales que se mostró el anuncio."
+                            data-measures="Visibilidad real de Lourtec en zonas ejecutivas de 5 países de LatAm."
+                            data-impact="Confirma llegada a público nuevo y construcción de marca sin saturar la audiencia.">
+                            ALCANCE / IMPRESIONES <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">2.463 <span class="text-sm font-normal text-gray-400">/ 2.983</span></div>
+                    <p class="text-[11px] text-gray-400 mt-2 flex items-center gap-2 flex-wrap">
+                        <span class="info-trigger cursor-help text-indigo-400 font-semibold underline decoration-dotted" tabindex="0"
+                            data-title="Frecuencia (1,19 corte 6 dic)"
+                            data-what="Promedio de veces que una misma persona vio tu Reel."
+                            data-measures="Impresiones divididas entre Alcance único."
+                            data-impact="1,19 es muy saludable: cero fatiga publicitaria y amplio margen para escalar.">Frecuencia: 1,19</span>
+                        ·
+                        <span class="info-trigger cursor-help underline decoration-dotted" tabindex="0"
+                            data-title="CPM ($13,04 USD)"
+                            data-what="Costo por cada 1.000 impresiones de tu anuncio en Instagram."
+                            data-measures="Nivel de competencia de la subasta en las zonas ejecutivas elegidas."
+                            data-impact="Un CPM controlado te permite impactar a más profesionales con menos dinero.">CPM: $13,04</span>
+                    </p>
+                </div>
+
+                <!-- KPI 4: Conversión Enlace -> Lead -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-3">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Conversión Enlace → Lead (35,6%)"
+                            data-what="Porcentaje de personas que completaron el formulario tras hacer clic en el botón del anuncio."
+                            data-measures="21 leads divididos entre 59 clics en el enlace (CTR enlace 2,08%)."
+                            data-impact="Demuestra que el formulario nativo eliminó la fricción web y aprovecha al máximo cada clic.">
+                            CONVERSIÓN ENLACE → LEAD <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-pointer"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 tracking-tight">35,6%</div>
+                    <p class="text-[11px] text-gray-400 mt-2">
+                        21 de 59 clics enlace · CTR 2,08% ·
+                        <span class="info-trigger cursor-help underline decoration-dotted text-white" tabindex="0"
+                            data-title="CPC Todos ($0,32 USD)"
+                            data-what="Costo por Clic promedio sobre el total de 122 clics en el anuncio."
+                            data-measures="Gasto total dividido entre clics totales."
+                            data-impact="Un CPC bajo permite llevar más interesados al formulario con el mismo presupuesto.">CPC $0,32</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- CHARTS ROW: DAILY LEADS & SPEND BY COUNTRY -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Daily Leads Evolution -->
+                <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-area text-indigo-400"></i>
+                                Evolución Diaria de Leads
+                            </h3>
+                            <p class="text-xs text-gray-400">Registros confirmados del 01 al 06 de Diciembre 2026 (Total: 21)</p>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold w-fit">
+                            Pico: 02 Dic (8 Leads)
+                        </span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="dailyLeadsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Budget Distribution by Country -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1">Distribución del Gasto por País</h3>
+                        <p class="text-xs text-gray-400 mb-4">Tabla dinámica Meta ($39,59 USD)</p>
+                        <div class="h-44 relative">
+                            <canvas id="countryBudgetChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800/80 space-y-2 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Perú (32,2%)</span>
+                            <span class="font-bold text-white">$12,75</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block"></span> Ecuador (24,0%)</span>
+                            <span class="font-bold text-white">$9,51</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Panamá (22,0%)</span>
+                            <span class="font-bold text-white">$8,72</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Colombia (11,0%)</span>
+                            <span class="font-bold text-white">$4,37</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500 inline-block"></span> Chile (10,7%)</span>
+                            <span class="font-bold text-white">$4,24</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TWO SYNTHESIS CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-emerald-500">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-white">Logros Consolidados</h4>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 text-xs mt-1"></i>
+                            <span><strong>Pivote exitoso a Lead Ads:</strong> 35,6% de conversión Enlace→Lead y CPL real de <strong>$1,86 USD</strong>, reduciendo en más del 55% el costo frente a la campaña anterior.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 text-xs mt-1"></i>
+                            <span><strong>Mercados ganadores claros:</strong> Panamá ($1,09 CPA), Chile ($1,41) y Ecuador ($1,58) generaron el 81% de los leads con solo el 56,8% del gasto.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 text-xs mt-1"></i>
+                            <span><strong>Perfil senior y alta intención:</strong> 81% de los registros son de Alta Intención y el 76,2% tiene entre 35 y 64 años.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-amber-500">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-white">Fricciones Detectadas</h4>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-exclamation text-amber-400 text-xs mt-1"></i>
+                            <span><strong>Caída en los primeros 3 segundos:</strong> En el corte adaptativo de 16s la retención cae de 100% a 31% al segundo 0:03.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-exclamation text-amber-400 text-xs mt-1"></i>
+                            <span><strong>Fuga de presupuesto en Perú y Colombia:</strong> Perú consumió $12,75 (32,2%) a un CPA de $4,25 y Colombia tuvo CPC de $0,87 (CPA $4,37).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-exclamation text-amber-400 text-xs mt-1"></i>
+                            <span><strong>Un solo creativo activo:</strong> Sin variaciones A/B de Reel no se pudo comparar un gancho técnico frente a uno ejecutivo.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: META ADS (REEL, DEMOGRAFÍA & PAÍSES)-->
+        <!-- ========================================== -->
+        <section id="tab-meta" class="tab-panel space-y-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 text-pink-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-brands fa-instagram"></i> Meta Ads Manager · 100% Instagram
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">Reel, Rendimiento Geográfico y Demografía</h2>
+                    <p class="text-xs text-gray-400">Anuncio: Clientes potenciales REEL WEBINAR IA · Facturación verificada: $39,00 USD</p>
+                </div>
+            </div>
+
+            <!-- REEL ORIGINAL VS ADAPTIVE CUT (16s) -->
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-gray-800/80">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-video text-purple-400"></i>
+                                Reel Original vs. Corte Adaptativo de Meta (16s)
+                            </h3>
+                            <span class="info-trigger cursor-help px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[10px] font-semibold inline-flex items-center gap-1" tabindex="0"
+                                data-title="Retención de Video (Corte 00:16 Advantage+)"
+                                data-what="Porcentaje de personas que siguen viendo el video en cada segundo."
+                                data-measures="La fuerza del gancho inicial (0:00–0:03) y los picos de interés en el corte de 16s."
+                                data-impact="Subir la retención en los primeros 3 segundos lleva a más personas al botón de registro y baja el CPL.">
+                                Mejora Advantage+ <i class="fa-solid fa-circle-info"></i>
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-300 max-w-3xl leading-relaxed">
+                            El <strong>Reel original lanzado es más largo</strong>; la curva de retención de <strong>00:16</strong> que muestra Meta corresponde a un <strong>recorte adaptativo sugerido por sus mejoras automáticas (Advantage+)</strong> para ubicaciones donde predecía mayor respuesta.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+                        <span class="text-xs px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">
+                            0:03 → 31% retenido
+                        </span>
+                        <a href="https://www.instagram.com/reel/DgiMSHVhLpH/?utm_source=ig_web_copy_link&avpt=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-pink-600/20 transition active:scale-95">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            Ver Reel Original en Instagram
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="h-64 sm:h-72">
+                    <canvas id="reelRetentionChart"></canvas>
+                </div>
+
+                <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 text-xs text-gray-300 leading-relaxed">
+                    <strong class="text-white">Diagnóstico del Gancho (0:00 – 0:03):</strong> La caída del 100% al 31% en los primeros 3 segundos indica que debemos hacer el inicio visual y verbal más directo (tanto en el Reel original como en futuras versiones cortas). Quienes superan el segundo 4 muestran picos de re-visualización en 0:05 (20%), 0:09 (15%) y 0:13–0:14 (11%).
+                </div>
+            </div>
+
+            <!-- GEOGRAPHIC PERFORMANCE TABLE & CHART -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+                    <div class="mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-earth-americas text-indigo-400"></i>
+                            Rendimiento Geográfico Real (Gasto Meta vs. Prefijo WhatsApp)
+                        </h3>
+                        <p class="text-xs text-gray-400">Cruce auditado de inversión por país frente a los 21 leads reales</p>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400">
+                                    <th class="pb-3 font-semibold">País</th>
+                                    <th class="pb-3 font-semibold text-right">Alcance / Impr.</th>
+                                    <th class="pb-3 font-semibold text-right">Clics</th>
+                                    <th class="pb-3 font-semibold text-right">
+                                        <span class="info-trigger cursor-help inline-flex items-center gap-1" tabindex="0"
+                                            data-title="CPC por País"
+                                            data-what="Costo promedio de cada clic en ese país."
+                                            data-measures="Gasto del país dividido entre sus clics."
+                                            data-impact="Identifica mercados baratos (Chile $0,24) vs. caros (Colombia $0,87).">
+                                            CPC <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                                        </span>
+                                    </th>
+                                    <th class="pb-3 font-semibold text-right">Gasto</th>
+                                    <th class="pb-3 font-semibold text-right">Leads</th>
+                                    <th class="pb-3 font-semibold text-right">
+                                        <span class="info-trigger cursor-help inline-flex items-center gap-1" tabindex="0"
+                                            data-title="CPA Real por País"
+                                            data-what="Costo real por cada lead verificado por prefijo de WhatsApp."
+                                            data-measures="Gasto del país dividido entre sus leads reales."
+                                            data-impact="Te dice exactamente dónde escalar presupuesto (Panamá $1,09) y dónde frenar.">
+                                            CPA Real <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                                        </span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/60">
+                                <tr class="hover:bg-gray-800/30 transition">
+                                    <td class="py-3 font-bold text-white">Panamá <span class="ml-1 px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/20 text-emerald-300">Mejor CPA</span></td>
+                                    <td class="py-3 text-right text-gray-300">603 / 773</td>
+                                    <td class="py-3 text-right text-gray-300">30</td>
+                                    <td class="py-3 text-right font-mono text-gray-300">$0,29</td>
+                                    <td class="py-3 text-right font-mono text-white">$8,72</td>
+                                    <td class="py-3 text-right font-bold text-emerald-400">8</td>
+                                    <td class="py-3 text-right font-mono font-bold text-emerald-400">$1,09</td>
+                                </tr>
+                                <tr class="hover:bg-gray-800/30 transition">
+                                    <td class="py-3 font-bold text-white">Chile</td>
+                                    <td class="py-3 text-right text-gray-300">310 / 365</td>
+                                    <td class="py-3 text-right text-gray-300">18</td>
+                                    <td class="py-3 text-right font-mono text-emerald-400">$0,24</td>
+                                    <td class="py-3 text-right font-mono text-white">$4,24</td>
+                                    <td class="py-3 text-right font-bold text-cyan-400">3</td>
+                                    <td class="py-3 text-right font-mono font-bold text-cyan-400">$1,41</td>
+                                </tr>
+                                <tr class="hover:bg-gray-800/30 transition">
+                                    <td class="py-3 font-bold text-white">Ecuador</td>
+                                    <td class="py-3 text-right text-gray-300">605 / 784</td>
+                                    <td class="py-3 text-right text-gray-300">33</td>
+                                    <td class="py-3 text-right font-mono text-gray-300">$0,29</td>
+                                    <td class="py-3 text-right font-mono text-white">$9,51</td>
+                                    <td class="py-3 text-right font-bold text-indigo-400">6</td>
+                                    <td class="py-3 text-right font-mono font-bold text-indigo-400">$1,58</td>
+                                </tr>
+                                <tr class="hover:bg-gray-800/30 transition">
+                                    <td class="py-3 font-bold text-white">Perú</td>
+                                    <td class="py-3 text-right text-gray-300">661 / 783</td>
+                                    <td class="py-3 text-right text-gray-300">36</td>
+                                    <td class="py-3 text-right font-mono text-amber-400">$0,35</td>
+                                    <td class="py-3 text-right font-mono text-white">$12,75</td>
+                                    <td class="py-3 text-right font-bold text-amber-400">3</td>
+                                    <td class="py-3 text-right font-mono font-bold text-amber-400">$4,25</td>
+                                </tr>
+                                <tr class="hover:bg-gray-800/30 transition">
+                                    <td class="py-3 font-bold text-white">Colombia</td>
+                                    <td class="py-3 text-right text-gray-300">219 / 278</td>
+                                    <td class="py-3 text-right text-gray-300">5</td>
+                                    <td class="py-3 text-right font-mono text-rose-400">$0,87</td>
+                                    <td class="py-3 text-right font-mono text-white">$4,37</td>
+                                    <td class="py-3 text-right font-bold text-rose-400">1</td>
+                                    <td class="py-3 text-right font-mono font-bold text-rose-400">$4,37</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bar Chart: Spend vs Real CPA -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1">Inversión vs. CPA Real</h3>
+                        <p class="text-xs text-gray-400 mb-4">Comparativa por país ($ USD)</p>
+                        <div class="h-60">
+                            <canvas id="geoSpendVsCpaChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-gray-900 border border-gray-800 text-[11px] text-gray-300">
+                        <strong class="text-emerald-400">Conclusión:</strong> Panamá, Chile y Ecuador ofrecen el mejor retorno por dólar invertido.
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEMOGRAPHICS & SAVED AUDIENCE AUDIT -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-people-group text-indigo-400"></i>
+                                Demografía de Leads (Edad y Género)
+                            </h3>
+                            <p class="text-xs text-gray-400">Hombres: 81% (17 leads · CPL $1,69) · Mujeres: 19% (4 leads · CPL $1,99)</p>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold w-fit">
+                            Pico: 35–44 años (8 Leads)
+                        </span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="metaDemographicsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Saved Audience Audit -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-l-4 border-indigo-500">
+                    <div class="space-y-3">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-indigo-400"></i>
+                            Auditoría del Público Guardado
+                        </h3>
+                        <div class="text-[11px] text-indigo-300 font-mono bg-gray-900/80 p-2.5 rounded-lg border border-gray-800">
+                            GRUPO LOURTEC PARA IA webinar publico extranjero (REEL) DIC 2026
+                        </div>
+                        <ul class="text-xs text-gray-300 space-y-2">
+                            <li><strong>Tamaño estimado:</strong> 21,5M – 25,3M</li>
+                            <li><strong>Ubicaciones:</strong> Micro-radios en zonas ejecutivas/tecnológicas de 5 países con <em>"Optimizar ubicaciones: Activado"</em>.</li>
+                            <li><strong>Edad configurada:</strong> Mínima 18 con sugerencia 23–45 años.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-[11px] text-gray-300 leading-relaxed">
+                        <strong class="text-white">¿Por qué Meta expandió a 45–65+?</strong> Al usar edad como <em>sugerencia</em> (Advantage+), el algoritmo buscó perfiles con mayor probabilidad de completar el formulario, encontrando fuerte tracción en decisores de 35–64 años.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: ANÁLISIS DE LEADS (21)              -->
+        <!-- ========================================== -->
+        <section id="tab-leads" class="tab-panel space-y-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-database"></i> Base Unificada · 100% Campaña Webinar IA
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">Análisis Profundo de los 21 Leads</h2>
+                    <p class="text-xs text-gray-400">Los 21 registros corresponden en su totalidad a esta campaña en Instagram (sin separación de lotes).</p>
+                </div>
+            </div>
+
+            <!-- 4 LEAD QUALITY KPIS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-2">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Total Leads Unificados (21)"
+                            data-what="Base completa de inscritos en esta campaña de Instagram."
+                            data-measures="Volumen total de prospectos captados del 1 al 6 de diciembre."
+                            data-impact="Todos pertenecen al mismo embudo del Webinar IA y deben gestionarse en conjunto.">
+                            TOTAL LEADS UNIFICADOS <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <i class="fa-solid fa-address-book text-indigo-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">21</div>
+                    <p class="text-[11px] text-gray-400 mt-1.5">100% Instagram Lead Ads</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-2">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Alta Intención (17 · 81%)"
+                            data-what="Leads con mayor probabilidad de asistir y avanzar comercialmente."
+                            data-measures="Proporción de leads prioritarios (17) frente a Estándar (4)."
+                            data-impact="Indica a tu equipo a quién escribir primero por WhatsApp para maximizar asistencia.">
+                            ALTA INTENCIÓN <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <i class="fa-solid fa-fire text-emerald-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">17 <span class="text-sm font-semibold text-gray-400">(81%)</span></div>
+                    <p class="text-[11px] text-gray-400 mt-1.5">vs. Estándar: 4 (19%)</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-2">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Balance de Salas (11 Tec / 10 Eje)"
+                            data-what="División entre perfiles técnicos (Tecnólogos) y estratégicos (Ejecutivos)."
+                            data-measures="52,4% Sala Tecnólogos vs. 47,6% Sala Ejecutivos."
+                            data-impact="Permite adaptar el guion de WhatsApp y el contenido del Webinar a ambos perfiles.">
+                            BALANCE DE SALAS <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <i class="fa-solid fa-chalkboard-user text-purple-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">11 <span class="text-xs font-normal text-purple-400">Tec</span> / 10 <span class="text-xs font-normal text-cyan-400">Eje</span></div>
+                    <p class="text-[11px] text-gray-400 mt-1.5">52,4% Tecnólogos · 47,6% Ejecutivos</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between text-gray-400 text-xs font-medium mb-2">
+                        <span class="info-trigger cursor-help flex items-center gap-1.5" tabindex="0"
+                            data-title="Horario Pico (85,8%)"
+                            data-what="Franjas del día con mayor volumen de registros."
+                            data-measures="Mañana 06–11h (9 leads · 42,9%) y Noche 18–23h (9 leads · 42,9%)."
+                            data-impact="Marca las horas exactas en que tus prospectos están activos para responder WhatsApp.">
+                            HORARIO PICO <i class="fa-solid fa-circle-info text-indigo-400/80"></i>
+                        </span>
+                        <i class="fa-solid fa-clock text-amber-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">85,8%</div>
+                    <p class="text-[11px] text-gray-400 mt-1.5">Mañana (42,9%) y Noche (42,9%)</p>
+                </div>
+            </div>
+
+            <!-- 2 CHARTS: SALAS BY COUNTRY & TIME SLOTS -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-purple-400"></i>
+                            Salas por País Real (WhatsApp)
+                        </h3>
+                        <p class="text-xs text-gray-400">Panamá domina en Tecnólogos (6) y Ecuador en Ejecutivos (5)</p>
+                    </div>
+                    <div class="h-60">
+                        <canvas id="salaByCountryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-business-time text-cyan-400"></i>
+                            Franja Horaria de Registro (Hora -04:00)
+                        </h3>
+                        <p class="text-xs text-gray-400">Ventanas óptimas para seguimiento comercial inmediato</p>
+                    </div>
+                    <div class="h-60">
+                        <canvas id="timeSlotChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATA QUALITY & ATTRIBUTION AUDIT -->
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-cyan-500">
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                    Auditoría de Calidad de Datos & Atribución
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-gray-900/70 border border-gray-800">
+                        <strong class="text-cyan-300 block mb-1">Discrepancia País Meta vs. Prefijo WhatsApp</strong>
+                        3 leads marcados por Meta como <strong>Estados Unidos</strong> corresponden en realidad a <strong>2 de Panamá (+507)</strong> y <strong>1 de Perú (+51)</strong>; y 1 lead marcado como <strong>Venezuela</strong> opera en <strong>Panamá (+507)</strong> (por uso de VPN, viaje o configuración de perfil).
+                    </div>
+                    <div class="p-4 rounded-xl bg-gray-900/70 border border-gray-800">
+                        <strong class="text-amber-300 block mb-1">Higiene de Datos (4 registros)</strong>
+                        Se detectaron 4 registros con nombres abreviados o seudónimos (<em>GD</em>, <em>R.C.</em>, <em>Lfjuckks</em>, <em>Srinivasa Ramanujan</em>). Se recomienda validación rápida por WhatsApp para confirmar nombre real y asistencia.
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE LEADS EXPLORER (NO LOTE COLUMN/FILTER) -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-table-list text-indigo-400"></i>
+                            Explorador Interactivo de los 21 Leads Reales
+                        </h3>
+                        <p class="text-xs text-gray-400">Mostrando <span id="leads-count" class="text-white font-bold">21</span> de 21 leads</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-gray-500 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="filter-search" placeholder="Buscar nombre, correo o tel..." class="bg-gray-900 border border-gray-700 text-gray-200 text-xs rounded-lg pl-8 pr-3 py-2 w-48 sm:w-56 focus:outline-none focus:border-indigo-500 placeholder:text-gray-500">
+                        </div>
+
+                        <select id="filter-sala" class="bg-gray-900 border border-gray-700 text-gray-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                            <option value="ALL">Sala: Todas</option>
+                            <option value="Sala Tecnólogos">Sala Tecnólogos</option>
+                            <option value="Sala Ejecutivos">Sala Ejecutivos</option>
+                        </select>
+
+                        <select id="filter-prioridad" class="bg-gray-900 border border-gray-700 text-gray-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                            <option value="ALL">Prioridad: Todas</option>
+                            <option value="Alta Intención">Alta Intención</option>
+                            <option value="Estándar">Estándar</option>
+                        </select>
+
+                        <select id="filter-pais" class="bg-gray-900 border border-gray-700 text-gray-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                            <option value="ALL">País Real: Todos</option>
+                            <option value="Panamá">Panamá</option>
+                            <option value="Ecuador">Ecuador</option>
+                            <option value="Chile">Chile</option>
+                            <option value="Perú">Perú</option>
+                            <option value="Colombia">Colombia</option>
+                        </select>
+
+                        <button type="button" id="btn-reset-filters" class="cursor-pointer px-3 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-medium transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-gray-800 text-[10px] uppercase tracking-wider text-gray-400">
+                                <th class="pb-3 pr-2 font-semibold">#</th>
+                                <th class="pb-3 px-2 font-semibold">Fecha / Hora</th>
+                                <th class="pb-3 px-2 font-semibold">Nombre</th>
+                                <th class="pb-3 px-2 font-semibold">Sala</th>
+                                <th class="pb-3 px-2 font-semibold">Prioridad</th>
+                                <th class="pb-3 px-2 font-semibold">País Real (WhatsApp)</th>
+                                <th class="pb-3 px-2 font-semibold">Teléfono</th>
+                                <th class="pb-3 pl-2 font-semibold">Correo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-table-body" class="divide-y divide-gray-800/60"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: CONSIDERACIONES & PLAN DE MEJORA    -->
+        <!-- ========================================== -->
+        <section id="tab-roadmap" class="tab-panel space-y-8">
+
+            <div class="border-b border-gray-800 pb-4">
+                <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-rocket"></i> Estrategia de Optimización & Escala
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">Consideraciones y Plan de Mejora</h2>
+                <p class="text-xs text-gray-400">4 pilares tácticos para llevar el CPL hacia $1,50 USD y maximizar la asistencia al Webinar</p>
+            </div>
+
+            <!-- 4 TACTICAL PILLARS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-indigo-500/30 glow-indigo">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <div class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-1">Pilar 1 · Creativo & Gancho</div>
+                    <h3 class="text-base font-bold text-white mb-2">Optimización de Gancho (0–3s) y Test A/B Controlado</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Testear de forma controlada el <strong>Reel Original</strong> frente a una versión corta diseñada a medida (sin depender de recortes automáticos Advantage+), reforzando los primeros 3 segundos para elevar la retención por encima del 45%.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-emerald-500/30 glow-emerald">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+                    <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">Pilar 2 · Geografía</div>
+                    <h3 class="text-base font-bold text-white mb-2">Reasignación Geográfica Inteligente</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Priorizar <strong>Panamá ($1,09)</strong>, <strong>Chile ($1,41)</strong> y <strong>Ecuador ($1,58)</strong> en el conjunto principal. Separar Perú y Colombia en ad sets independientes con tope de gasto si se desea testearlos sin drenar el presupuesto ganador.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-amber-500/30">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Pilar 3 · Segmentación</div>
+                    <h3 class="text-base font-bold text-white mb-2">Ajuste Demográfico y Control de Expansión</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Ajustar el rango de edad objetivo a <strong>25–54 años</strong> (donde se concentró el mayor volumen y calidad) y desactivar la expansión automática cuando se busque máxima precisión en zonas ejecutivas.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-purple-500/30">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Pilar 4 · Conversión Comercial</div>
+                    <h3 class="text-base font-bold text-white mb-2">Calidad de Leads & Contacto en Franja Pico</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Mantener el formulario nativo de <em>"Mayor grado de intención"</em>, añadir campo opcional de cargo/empresa y activar seguimiento por WhatsApp en los primeros 15 min durante las franjas de <strong>mañana (06–11h)</strong> y <strong>noche (18–23h)</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 BUDGET SCENARIOS -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-base font-bold text-white mb-1">Escenarios de Presupuesto para la Próxima Cohorte</h3>
+                <p class="text-xs text-gray-400 mb-6">Proyección basada en el CPL real validado ($1,86 USD) y CPL optimizado ($1,50 USD)</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-xl bg-gray-900 border border-gray-800 text-center">
+                        <div class="text-xs text-gray-400 uppercase font-semibold">Conservador</div>
+                        <div class="text-2xl font-extrabold text-white my-1.5">$60 USD</div>
+                        <div class="text-xs text-emerald-400 font-semibold">~32 – 40 leads</div>
+                        <p class="text-[11px] text-gray-500 mt-2">Foco exclusivo en Panamá, Chile y Ecuador</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-indigo-950/40 border border-indigo-700/50 text-center relative">
+                        <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-indigo-500 text-white text-[9px] font-bold tracking-wider">RECOMENDADO</span>
+                        <div class="text-xs text-indigo-300 uppercase font-semibold">Recomendado</div>
+                        <div class="text-2xl font-extrabold text-indigo-400 my-1.5">$120 USD</div>
+                        <div class="text-xs text-emerald-400 font-semibold">~65 – 80 leads</div>
+                        <p class="text-[11px] text-indigo-300/80 mt-2">Test A/B de Reels + Retargeting a espectadores &gt;50%</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-gray-900 border border-gray-800 text-center">
+                        <div class="text-xs text-gray-400 uppercase font-semibold">Escala</div>
+                        <div class="text-2xl font-extrabold text-white my-1.5">$250 USD</div>
+                        <div class="text-xs text-emerald-400 font-semibold">~135 – 165 leads</div>
+                        <p class="text-[11px] text-gray-500 mt-2">Campaña continua 15 días + conjuntos Ejecutivo vs. Tecnólogo</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800/80 mt-12 py-6 text-center text-xs text-gray-500 bg-[#0B0F19]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-gray-400">LOURTEC</span> · Cursos y Certificaciones en Tecnología
+            </div>
+            <div>
+                Dashboard preparado por <strong class="text-indigo-400">Grafinidad</strong> · Diciembre 2026
+            </div>
+            <div class="text-[11px] text-gray-600">
+                Optimizado para GitHub Pages · 100% Responsive
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING METRIC TOOLTIP (pointer-events-none + z-index 9999) -->
+    <div id="metric-tooltip" class="fixed hidden pointer-events-none max-w-xs w-72 sm:w-80 bg-[#0F172A]/95 backdrop-blur-md border border-indigo-500/40 shadow-2xl rounded-xl p-3.5 text-xs transition-opacity duration-150" style="z-index: 9999;">
+        <div id="tt-title" class="font-bold text-indigo-300 text-xs mb-2 pb-1.5 border-b border-gray-800 flex items-center gap-1.5"></div>
+        <div class="space-y-2 leading-relaxed">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 block">¿Qué es?</span>
+                <p id="tt-what" class="text-gray-200 text-[11px]"></p>
+            </div>
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400 block">¿Qué mide?</span>
+                <p id="tt-measures" class="text-gray-300 text-[11px]"></p>
+            </div>
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">¿Cómo te afecta?</span>
+                <p id="tt-impact" class="text-gray-200 text-[11px]"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // Store Chart.js instances so we can resize them cleanly on tab switch
+        const chartInstances = [];
+
+        // ==========================================
+        // 1. TAB NAVIGATION (GLOBAL + EVENT LISTENER)
+        // ==========================================
+        function switchTab(tabId) {
+            // Hide all tab panels
+            document.querySelectorAll(".tab-panel").forEach(function(panel) {
+                panel.classList.remove("active");
+                panel.style.display = "none";
+            });
+
+            // Reset all tab buttons
+            document.querySelectorAll(".tab-btn").forEach(function(btn) {
+                btn.classList.remove("text-white", "bg-indigo-600/30", "border", "border-indigo-500/40");
+                btn.classList.add("text-gray-400", "hover:text-white", "hover:bg-gray-800/50");
+            });
+
+            // Activate selected panel
+            const activePanel = document.getElementById(tabId);
+            if (activePanel) {
+                activePanel.style.display = "block";
+                activePanel.classList.add("active");
+            }
+
+            // Activate matching button
+            const activeBtn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+            if (activeBtn) {
+                activeBtn.classList.remove("text-gray-400", "hover:text-white", "hover:bg-gray-800/50");
+                activeBtn.classList.add("text-white", "bg-indigo-600/30", "border", "border-indigo-500/40");
+            }
+
+            // Resize all Chart.js instances so hidden charts render crisply
+            setTimeout(function() {
+                chartInstances.forEach(function(chart) {
+                    try {
+                        if (chart && typeof chart.resize === "function") {
+                            chart.resize();
+                        }
+                    } catch (e) {}
+                });
+                window.dispatchEvent(new Event("resize"));
+            }, 30);
+        }
+
+        // Expose globally as fallback
+        window.switchTab = switchTab;
+
+        // ==========================================
+        // 2. LEADS DATASET (STRICT DOUBLE QUOTES)
+        // ==========================================
+        const leadsData = [
+            { n: 1,  fecha: "06/12/2026 23:19", nombre: "GD",                         correo: "german.donoso@outlook.com",       tel: "+593 984250852", sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Ecuador",  meta: "Meta: EC" },
+            { n: 2,  fecha: "06/12/2026 18:28", nombre: "R.C.",                       correo: "robnyc.1219@gmail.com",           tel: "+507 66071467",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Panamá",   meta: "Meta: PA" },
+            { n: 3,  fecha: "06/12/2026 09:39", nombre: "Pol | AI Creative Designer", correo: "paul.marin.p@gmail.com",          tel: "+593 984864722", sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Ecuador",  meta: "Meta: EC" },
+            { n: 4,  fecha: "05/12/2026 21:51", nombre: "Norberto Mosquera Olivares", correo: "norbertomosquers4@gmail.com",     tel: "+593 994394644", sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Ecuador",  meta: "Meta: EC" },
+            { n: 5,  fecha: "05/12/2026 19:40", nombre: "Fernando Navarrete",         correo: "fernando_navarrete@hotmail.com",  tel: "+57 3167361302", sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Colombia", meta: "Meta: CO" },
+            { n: 6,  fecha: "05/12/2026 10:51", nombre: "Eleuterio E. Villarreal G",  correo: "telling29@gmail.com",             tel: "+507 65610080",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Panamá",   meta: "Meta: PA" },
+            { n: 7,  fecha: "05/12/2026 10:49", nombre: "César López",                correo: "inglopezcm@outlook.com",          tel: "+593 986348566", sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Ecuador",  meta: "Meta: EC" },
+            { n: 8,  fecha: "04/12/2026 20:33", nombre: "Andres Saturno",             correo: "andressaturno@gmail.com",         tel: "+56 993578796",  sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Chile",    meta: "Meta: CL" },
+            { n: 9,  fecha: "03/12/2026 23:34", nombre: "G't Erik",                   correo: "garciatorreserikhumber@gmail.com",tel: "+51 933896355",  sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Perú",     meta: "Meta: PE" },
+            { n: 10, fecha: "03/12/2026 14:13", nombre: "Yuley Oviedo",               correo: "yuleyoviedo@hotmail.com",         tel: "+507 64478346",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Panamá",   meta: "Meta: VE" },
+            { n: 11, fecha: "03/12/2026 13:19", nombre: "e. Baker",                   correo: "ezequiel.baker@outlook.com",      tel: "+507 60227641",  sala: "Sala Ejecutivos", prioridad: "Estándar",       pais: "Panamá",   meta: "Meta: PA" },
+            { n: 12, fecha: "03/12/2026 03:14", nombre: "Ober Alfredo Azúa Alcaíno",  correo: "warren.m0use@gmail.com",          tel: "+56 964953106",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Chile",    meta: "Meta: CL" },
+            { n: 13, fecha: "02/12/2026 23:44", nombre: "Srinivasa Ramanujan",        correo: "arnoltravieso@hotmail.com",       tel: "+56 936539702",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Chile",    meta: "Meta: CL" },
+            { n: 14, fecha: "02/12/2026 20:44", nombre: "Fernando Cab",               correo: "juancabeyo23@gmail.com",          tel: "+51 982506186",  sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Perú",     meta: "Meta: PE" },
+            { n: 15, fecha: "02/12/2026 11:52", nombre: "NycoleEspinoza",             correo: "nyckyep1993@hotmail.com",         tel: "+593 958809167", sala: "Sala Ejecutivos", prioridad: "Alta Intención", pais: "Ecuador",  meta: "Meta: EC" },
+            { n: 16, fecha: "02/12/2026 10:08", nombre: "Richard Pitti",              correo: "richpittisaavedra@gmail.com",     tel: "+507 62086813",  sala: "Sala Tecnólogos", prioridad: "Estándar",       pais: "Panamá",   meta: "Meta: PA" },
+            { n: 17, fecha: "02/12/2026 08:57", nombre: "Lfjuckks",                   correo: "ljxujejcjf@hotmail.com",          tel: "+51 977999660",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Perú",     meta: "Meta: US" },
+            { n: 18, fecha: "02/12/2026 08:29", nombre: "Oscar Samudio",              correo: "oscarsamudio@live.com",           tel: "+507 64337371",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Panamá",   meta: "Meta: PA" },
+            { n: 19, fecha: "02/12/2026 07:15", nombre: "MarioVicente",               correo: "compumarkcia@gmail.com",          tel: "+593 993159958", sala: "Sala Ejecutivos", prioridad: "Estándar",       pais: "Ecuador",  meta: "Meta: EC" },
+            { n: 20, fecha: "02/12/2026 06:55", nombre: "Melitza Burkett",            correo: "mburkett11@gmail.com",            tel: "+507 67691301",  sala: "Sala Tecnólogos", prioridad: "Alta Intención", pais: "Panamá",   meta: "Meta: US" },
+            { n: 21, fecha: "01/12/2026 22:10", nombre: "Hugo Mora",                  correo: "disagrosur1880@gmail.com",        tel: "+507 60680487",  sala: "Sala Ejecutivos", prioridad: "Estándar",       pais: "Panamá",   meta: "Meta: US" }
+        ];
+
+        function renderLeadsTable(data) {
+            const tbody = document.getElementById("leads-table-body");
+            const countEl = document.getElementById("leads-count");
+            if (!tbody || !countEl) return;
+
+            countEl.textContent = data.length;
+
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-gray-400">No se encontraron leads con los filtros seleccionados.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(function(lead) {
+                const salaBadge = lead.sala === "Sala Tecnólogos"
+                    ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/25 whitespace-nowrap">Tecnólogos</span>'
+                    : '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 whitespace-nowrap">Ejecutivos</span>';
+
+                const prioBadge = lead.prioridad === "Alta Intención"
+                    ? '<span class="text-emerald-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-circle text-[6px]"></i> Alta Intención</span>'
+                    : '<span class="text-gray-400 flex items-center gap-1"><i class="fa-solid fa-circle text-[6px]"></i> Estándar</span>';
+
+                const isMismatch = lead.meta === "Meta: US" || lead.meta === "Meta: VE";
+                const metaTag = isMismatch
+                    ? ' <span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/15 text-amber-300 border border-amber-500/30">' + lead.meta + '</span>'
+                    : ' <span class="text-[10px] text-gray-500">(' + lead.meta + ')</span>';
+
+                return '<tr class="hover:bg-gray-800/35 transition">' +
+                    '<td class="py-2.5 pr-2 font-mono text-gray-400">#' + String(lead.n).padStart(2, "0") + '</td>' +
+                    '<td class="py-2.5 px-2 text-gray-300 font-mono text-[11px] whitespace-nowrap">' + lead.fecha + '</td>' +
+                    '<td class="py-2.5 px-2 font-semibold text-white whitespace-nowrap">' + lead.nombre + '</td>' +
+                    '<td class="py-2.5 px-2">' + salaBadge + '</td>' +
+                    '<td class="py-2.5 px-2 whitespace-nowrap">' + prioBadge + '</td>' +
+                    '<td class="py-2.5 px-2 text-gray-200 whitespace-nowrap">' + lead.pais + metaTag + '</td>' +
+                    '<td class="py-2.5 px-2 font-mono text-[11px] text-cyan-300 whitespace-nowrap">' + lead.tel + '</td>' +
+                    '<td class="py-2.5 pl-2 font-mono text-[11px] text-gray-400">' + lead.correo + '</td>' +
+                '</tr>';
+            }).join("");
+        }
+
+        function filterLeads() {
+            const search = (document.getElementById("filter-search").value || "").toLowerCase().trim();
+            const sala = document.getElementById("filter-sala").value;
+            const prioridad = document.getElementById("filter-prioridad").value;
+            const pais = document.getElementById("filter-pais").value;
+
+            const filtered = leadsData.filter(function(lead) {
+                if (sala !== "ALL" && lead.sala !== sala) return false;
+                if (prioridad !== "ALL" && lead.prioridad !== prioridad) return false;
+                if (pais !== "ALL" && lead.pais !== pais) return false;
+                if (search) {
+                    const haystack = (lead.nombre + " " + lead.correo + " " + lead.tel).toLowerCase();
+                    if (haystack.indexOf(search) === -1) return false;
+                }
+                return true;
+            });
+
+            renderLeadsTable(filtered);
+        }
+
+        // ==========================================
+        // 3. FLOATING METRIC TOOLTIPS
+        // ==========================================
+        function initTooltips() {
+            const tooltipEl = document.getElementById("metric-tooltip");
+            const ttTitle = document.getElementById("tt-title");
+            const ttWhat = document.getElementById("tt-what");
+            const ttMeasures = document.getElementById("tt-measures");
+            const ttImpact = document.getElementById("tt-impact");
+            if (!tooltipEl) return;
+
+            let activeTarget = null;
+
+            function positionTooltip(x, y) {
+                const pad = 14;
+                const rect = tooltipEl.getBoundingClientRect();
+                let left = x + pad;
+                let top = y + pad;
+
+                if (left + rect.width > window.innerWidth - 12) left = x - rect.width - pad;
+                if (left < 12) left = 12;
+                if (top + rect.height > window.innerHeight - 12) top = y - rect.height - pad;
+                if (top < 12) top = 12;
+
+                tooltipEl.style.left = left + "px";
+                tooltipEl.style.top = top + "px";
+            }
+
+            function showTooltip(el, x, y) {
+                ttTitle.innerHTML = '<i class="fa-solid fa-circle-info text-indigo-400"></i> ' + (el.dataset.title || "");
+                ttWhat.textContent = el.dataset.what || "";
+                ttMeasures.textContent = el.dataset.measures || "";
+                ttImpact.textContent = el.dataset.impact || "";
+                tooltipEl.classList.remove("hidden");
+                positionTooltip(x, y);
+            }
+
+            function hideTooltip() {
+                tooltipEl.classList.add("hidden");
+                activeTarget = null;
+            }
+
+            document.querySelectorAll(".info-trigger").forEach(function(el) {
+                el.addEventListener("mouseenter", function(e) {
+                    activeTarget = el;
+                    showTooltip(el, e.clientX, e.clientY);
+                });
+                el.addEventListener("mousemove", function(e) {
+                    if (activeTarget === el) positionTooltip(e.clientX, e.clientY);
+                });
+                el.addEventListener("mouseleave", hideTooltip);
+                el.addEventListener("focus", function() {
+                    const rect = el.getBoundingClientRect();
+                    activeTarget = el;
+                    showTooltip(el, rect.left + rect.width / 2, rect.bottom);
+                });
+                el.addEventListener("blur", hideTooltip);
+                el.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    const rect = el.getBoundingClientRect();
+                    if (activeTarget === el && !tooltipEl.classList.contains("hidden")) {
+                        hideTooltip();
+                    } else {
+                        activeTarget = el;
+                        showTooltip(el, rect.left + rect.width / 2, rect.bottom);
+                    }
+                });
+            });
+
+            document.addEventListener("click", hideTooltip);
+            window.addEventListener("scroll", hideTooltip, { passive: true });
+        }
+
+        // ==========================================
+        // 4. SAFE INITIALIZATION ON DOMContentLoaded
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", function() {
+            // Attach tab click listeners first so navigation ALWAYS works
+            document.querySelectorAll(".tab-btn").forEach(function(btn) {
+                btn.addEventListener("click", function() {
+                    const targetTab = btn.getAttribute("data-tab");
+                    if (targetTab) switchTab(targetTab);
+                });
+            });
+
+            // Initialize tooltips & leads table
+            try { initTooltips(); } catch (e) { console.error("Tooltip init error:", e); }
+            try { renderLeadsTable(leadsData); } catch (e) { console.error("Leads table error:", e); }
+
+            // Attach filter listeners
+            const searchEl = document.getElementById("filter-search");
+            const salaEl = document.getElementById("filter-sala");
+            const prioEl = document.getElementById("filter-prioridad");
+            const paisEl = document.getElementById("filter-pais");
+            const resetEl = document.getElementById("btn-reset-filters");
+
+            if (searchEl) searchEl.addEventListener("input", filterLeads);
+            if (salaEl) salaEl.addEventListener("change", filterLeads);
+            if (prioEl) prioEl.addEventListener("change", filterLeads);
+            if (paisEl) paisEl.addEventListener("change", filterLeads);
+            if (resetEl) {
+                resetEl.addEventListener("click", function() {
+                    if (searchEl) searchEl.value = "";
+                    if (salaEl) salaEl.value = "ALL";
+                    if (prioEl) prioEl.value = "ALL";
+                    if (paisEl) paisEl.value = "ALL";
+                    renderLeadsTable(leadsData);
+                });
+            }
+
+            // Initialize Chart.js safely
+            if (typeof Chart !== "undefined") {
+                Chart.defaults.color = "#9CA3AF";
+                Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif';
+
+                function createChart(canvasId, config) {
+                    try {
+                        const ctx = document.getElementById(canvasId);
+                        if (ctx) {
+                            const instance = new Chart(ctx, config);
+                            chartInstances.push(instance);
+                        }
+                    } catch (err) {
+                        console.error("Chart error (" + canvasId + "):", err);
+                    }
+                }
+
+                // 1. Daily Leads Evolution (Tab 1)
+                createChart("dailyLeadsChart", {
+                    type: "line",
+                    data: {
+                        labels: ["01 Dic", "02 Dic (Pico)", "03 Dic", "04 Dic", "05 Dic", "06 Dic"],
+                        datasets: [{
+                            label: "Leads Registrados",
+                            data: [1, 8, 4, 1, 4, 3],
+                            borderColor: "#06B6D4",
+                            backgroundColor: "rgba(6, 182, 212, 0.14)",
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: "#22D3EE",
+                            pointBorderColor: "#0B0F19",
+                            pointBorderWidth: 2,
+                            pointRadius: [4, 7, 5, 4, 5, 5]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: "rgba(255,255,255,0.05)" } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                // 2. Country Budget Donut (Tab 1)
+                createChart("countryBudgetChart", {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Perú ($12,75)", "Ecuador ($9,51)", "Panamá ($8,72)", "Colombia ($4,37)", "Chile ($4,24)"],
+                        datasets: [{
+                            data: [12.75, 9.51, 8.72, 4.37, 4.24],
+                            backgroundColor: ["#F43F5E", "#6366F1", "#10B981", "#F59E0B", "#06B6D4"],
+                            borderColor: "#111827",
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        cutout: "70%"
+                    }
+                });
+
+                // 3. Reel Retention Curve (Tab 2)
+                createChart("reelRetentionChart", {
+                    type: "line",
+                    data: {
+                        labels: ["0:00","0:01","0:02","0:03","0:04","0:05","0:06","0:07","0:08","0:09","0:10","0:11","0:12","0:13","0:14","0:15","0:16"],
+                        datasets: [{
+                            label: "Retención (%)",
+                            data: [100, 74, 43, 31, 11, 20, 17, 16, 6, 15, 13, 12, 4, 11, 11, 3, 2],
+                            borderColor: "#8B5CF6",
+                            backgroundColor: "rgba(139, 92, 246, 0.14)",
+                            fill: true,
+                            tension: 0.25,
+                            pointBackgroundColor: "#A78BFA",
+                            pointRadius: 3.5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, max: 100, ticks: { callback: function(v) { return v + "%"; } }, grid: { color: "rgba(255,255,255,0.05)" } },
+                            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        }
+                    }
+                });
+
+                // 4. Geo Spend vs Real CPA (Tab 2)
+                createChart("geoSpendVsCpaChart", {
+                    type: "bar",
+                    data: {
+                        labels: ["Panamá", "Chile", "Ecuador", "Perú", "Colombia"],
+                        datasets: [
+                            { label: "Gasto ($ USD)", data: [8.72, 4.24, 9.51, 12.75, 4.37], backgroundColor: "rgba(99, 102, 241, 0.75)", borderRadius: 5 },
+                            { label: "CPA Real ($ USD)", data: [1.09, 1.41, 1.58, 4.25, 4.37], backgroundColor: "rgba(16, 185, 129, 0.85)", borderRadius: 5 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: "top", labels: { boxWidth: 10, font: { size: 11 } } } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: "rgba(255,255,255,0.05)" } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                // 5. Meta Demographics (Tab 2)
+                createChart("metaDemographicsChart", {
+                    type: "bar",
+                    data: {
+                        labels: ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"],
+                        datasets: [
+                            { label: "Hombres (17 · $1,69 CPL)", data: [1, 1, 7, 4, 3, 1], backgroundColor: "#6366F1", borderRadius: 5 },
+                            { label: "Mujeres (4 · $1,99 CPL)", data: [0, 1, 1, 1, 0, 1], backgroundColor: "#06B6D4", borderRadius: 5 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: "rgba(255,255,255,0.05)" } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                // 6. Sala by Country Stacked Bar (Tab 3)
+                createChart("salaByCountryChart", {
+                    type: "bar",
+                    data: {
+                        labels: ["Panamá", "Ecuador", "Chile", "Perú", "Colombia"],
+                        datasets: [
+                            { label: "Tecnólogos (11)", data: [6, 1, 2, 1, 1], backgroundColor: "#8B5CF6", borderRadius: 4 },
+                            { label: "Ejecutivos (10)", data: [2, 5, 1, 2, 0], backgroundColor: "#06B6D4", borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: {
+                            x: { stacked: true, grid: { display: false } },
+                            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: "rgba(255,255,255,0.05)" } }
+                        }
+                    }
+                });
+
+                // 7. Time Slot Horizontal Bar (Tab 3)
+                createChart("timeSlotChart", {
+                    type: "bar",
+                    data: {
+                        labels: ["Mañana (06-11h)", "Noche (18-23h)", "Tarde (12-17h)", "Madrugada (00-05h)"],
+                        datasets: [{
+                            label: "Leads",
+                            data: [9, 9, 2, 1],
+                            backgroundColor: ["#10B981", "#6366F1", "#F59E0B", "#6B7280"],
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        indexAxis: "y",
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { beginAtZero: true, ticks: { stepSize: 3 }, grid: { color: "rgba(255,255,255,0.05)" } },
+                            y: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
